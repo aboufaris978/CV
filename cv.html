@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Wassima Aboufaris</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            display: flex;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+
+        /* Sidebar gauche */
+        .sidebar {
+            width: 280px;
+            background-color: #3d4856;
+            padding: 40px 30px;
+            color: white;
+        }
+
+        /* Photo de profil */
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #5a6978;
+            margin: 0 auto 40px;
+            overflow: hidden;
+            border: 5px solid rgba(255,255,255,0.1);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Sections sidebar */
+        .sidebar-section {
+            margin-bottom: 40px;
+        }
+
+        .sidebar-section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-section-icon {
+            width: 28px;
+            height: 28px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-section-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        /* Contact */
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .contact-item-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contact-item-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: white;
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 25px;
+        }
+
+        .education-item h4 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .education-item p {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 3px;
+        }
+
+        .education-date {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        /* Skills */
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .skills-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: white;
+        }
+
+        /* Languages */
+        .language-item {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .language-item::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: white;
+        }
+
+        /* Contenu principal */
+        .main-content {
+            flex: 1;
+            padding: 50px 45px;
+            background-color: #f8f9fa;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            color: #3d4856;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            color: #6c757d;
+            letter-spacing: 1px;
+        }
+
+        /* Main sections */
+        .main-section {
+            margin-bottom: 40px;
+        }
+
+        .main-section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .main-section-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #3d4856;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-section-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        .main-section-title h2 {
+            font-size: 18px;
+            color: #3d4856;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        /* About me */
+        .about-text {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #495057;
+            text-align: justify;
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .experience-header h3 {
+            font-size: 16px;
+            color: #3d4856;
+            font-weight: 700;
+        }
+
+        .experience-date {
+            font-size: 12px;
+            color: #6c757d;
+            white-space: nowrap;
+            margin-left: 20px;
+        }
+
+        .experience-company {
+            font-size: 13px;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+
+        .experience-description {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #495057;
+            text-align: justify;
+        }
+
+        /* References */
+        .references-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .reference-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .reference-item h4 {
+            font-size: 15px;
+            color: #3d4856;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .reference-item .title {
+            font-size: 12px;
+            color: #6c757d;
+            margin-bottom: 12px;
+        }
+
+        .reference-item p {
+            font-size: 11px;
+            color: #6c757d;
+            margin-bottom: 3px;
+        }
+
+        /* Compétences dans le main */
+        .competences-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 25px;
+        }
+
+        .competences-grid li {
+            font-size: 13px;
+            color: #495057;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .competences-grid li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #3d4856;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar gauche -->
+        <div class="sidebar">
+            <!-- Photo de profil -->
+            <div class="profile-photo">
+                <!-- Vous pouvez ajouter une image ici -->
+            </div>
+
+            <!-- Contact -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">
+                    <div class="sidebar-section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </div>
+                    Contact
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                    </div>
+                    <div>0701667144</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </div>
+                    <div>aboufariswassima978@gmail.com</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                    </div>
+                    <div>LOT CHAMSS NR 06 FQUIH BEN SALAH, 23200 Fquih Ben Salah</div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">
+                    <div class="sidebar-section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                        </svg>
+                    </div>
+                    Formation
+                </div>
+                <div class="education-item">
+                    <h4>École Suptech</h4>
+                    <p>Licence Informatique Décisionnel et e-Santé</p>
+                    <div class="education-date">2025 - aujourd'hui</div>
+                </div>
+                <div class="education-item">
+                    <h4>Programme JobInTech</h4>
+                    <p>Certificat JobInTech, Certificat CompliASecurity+: Analyste CyberSécurité</p>
+                    <div class="education-date">2025 - aujourd'hui</div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">
+                    <div class="sidebar-section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
+                        </svg>
+                    </div>
+                    Compétences Clés
+                </div>
+                <ul class="skills-list">
+                    <li>Capacité d'adaptation</li>
+                    <li>Sens des responsabilités</li>
+                    <li>Saisie informatique</li>
+                    <li>Organisation du travail</li>
+                    <li>Gestion du stress</li>
+                    <li>Écoute active</li>
+                    <li>Communication claire</li>
+                    <li>Planification des tâches</li>
+                    <li>Ponctualité</li>
+                </ul>
+            </div>
+
+            <!-- Langues -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">
+                    <div class="sidebar-section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/>
+                        </svg>
+                    </div>
+                    Langues
+                </div>
+                <div class="language-item">Arabe (Langue maternelle)</div>
+                <div class="language-item">Français (Courant)</div>
+                <div class="language-item">Anglais (Indépendant)</div>
+            </div>
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1>Wassima Aboufaris</h1>
+                <div class="subtitle">Étudiante en Informatique Décisionnelle - Stage</div>
+            </div>
+
+            <!-- About me -->
+            <div class="main-section">
+                <div class="main-section-title">
+                    <div class="main-section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    <h2>À propos</h2>
+                </div>
+                <div class="about-text">
+                    Actuellement étudiant en 3ème année de Licence en Informatique Décisionnelle à l'École Supérieure de Génie Biomédical et des Techniques de Santé (SUPTECH SANTE), et au programme JOBINTECH, un programme du Ministère de la transition numérique et de la réforme de l'administration, porté par Maroc Numeric Cluster en collaboration avec la Fondation de Recherche de Développement et d'Innovation en Sciences et Ingénierie (FRDISI), je suis à la recherche d'un stage académique d'une durée de 3 mois à compter du 01 Avril 2026 au 30 Juin 2026. J'ai également développé une bonne maîtrise des outils informatiques et des méthodes d'analyse décisionnelle appliquées et la Cybersécurité.
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="main-section">
+                <div class="main-section-title">
+                    <div class="main-section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
+                        </svg>
+                    </div>
+                    <h2>Expérience</h2>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <h3>Stagiaire - Stage d'initiation</h3>
+                        <div class="experience-date">Juin 2024 - Juillet 2024</div>
+                    </div>
+                    <div class="experience-company">ORMVAT du Tadla | Fquih Ben Salah</div>
+                    <div class="experience-description">
+                        Stage d'initiation (1 mois) - Initiation aux systèmes d'information et infrastructure IT et Création d'un Site Web Statique d'un Restaurant.
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <h3>Stagiaire - Stage Technique</h3>
+                        <div class="experience-date">Avril 2025 - Juin 2025</div>
+                    </div>
+                    <div class="experience-company">GM-Soft | Beni Mellal</div>
+                    <div class="experience-description">
+                        Réalisation d'une Application Web pour la Gestion d'un Restaurant en utilisant JavaEE. Application complète avec gestion des commandes, des menus et de l'interface client.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compétences Techniques -->
+            <div class="main-section">
+                <div class="main-section-title">
+                    <div class="main-section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+                        </svg>
+                    </div>
+                    <h2>Compétences Techniques</h2>
+                </div>
+                <ul class="competences-grid">
+                    <li>Technologies de virtualisation</li>
+                    <li>Communication écrite et orale</li>
+                    <li>Base de données</li>
+                    <li>Connaissance des réseaux informatiques</li>
+                    <li>Sécurité informatique</li>
+                    <li>Rédaction de rapports</li>
+                    <li>Persévérance</li>
+                    <li>Sens de l'adaptation</li>
+                    <li>Word</li>
+                    <li>Windows et Linux</li>
+                </ul>
+            </div>
+
+            <!-- Liens professionnels -->
+            <div class="main-section">
+                <div class="main-section-title">
+                    <div class="main-section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/>
+                        </svg>
+                    </div>
+                    <h2>Liens Professionnels</h2>
+                </div>
+                <div class="experience-description" style="word-break: break-all;">
+                    <p style="margin-bottom: 10px;"><strong>Portfolio:</strong> https://aboufaris978.github.io/</p>
+                    <p><strong>LinkedIn:</strong> https://www.linkedin.com/in/wassima-aboufaris-050400354</p>
+                </div>
+            </div>
+
+            <!-- Informations complémentaires -->
+            <div class="main-section">
+                <div class="main-section-title">
+                    <div class="main-section-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"/>
+                        </svg>
+                    </div>
+                    <h2>Informations Complémentaires</h2>
+                </div>
+                <div class="experience-description">
+                    <p><strong>Date de naissance:</strong> 15/09/2004</p>
+                    <p><strong>Centres d'intérêt:</strong> Voyages</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
